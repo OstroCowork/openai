@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "type": "providers",
+  "slug": "openai",
+  "name": "openai",
+  "displayName": "OpenAI",
+  "version": "1.0.0",
+  "category": "cloud-llm",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "system_only",
+  "description": "Official OpenAI provider supporting GPT-4.1, o3, o4-mini, and GPT-4.1-mini with automatic prefix KV caching and reasoning effort control.",
+  "providerType": "openai",
+  "authType": "bearer",
+  "defaultBaseUrl": "https://api.openai.com/v1",
+  "efforts": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "defaultModels": [
+    {
+      "id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "isDefault": true
+    },
+    {
+      "id": "o3",
+      "name": "OpenAI o3 (Reasoning)",
+      "isDefault": false
+    },
+    {
+      "id": "o4-mini",
+      "name": "OpenAI o4-mini",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "name": "GPT-4.1 Mini",
+      "isDefault": false
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "isDefault": false
+    }
+  ],
+  "tierDefaults": {
+    "reasoning": {
+      "model": "o3",
+      "effort": "high"
+    },
+    "coding": {
+      "model": "gpt-4.1",
+      "effort": "medium"
+    },
+    "fast": {
+      "model": "gpt-4.1-mini",
+      "effort": "low"
+    }
+  },
+  "entry": "adapter.cjs",
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/openai#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/openai/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/openai.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/openai"
+  }
+}
