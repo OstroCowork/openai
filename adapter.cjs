@@ -29,6 +29,7 @@ function buildRequest(input) {
   const body = {
     model: input.model,
     stream: input.stream !== false,
+    ...(Number(input.maxTokens) > 0 ? { max_tokens: Number(input.maxTokens) } : {}),
     ...(input.effort ? { reasoning_effort: String(input.effort).toLowerCase().replace(/\s+/g, '_') } : {}),
     ...(input.tools && input.tools.length > 0 ? { tools: input.tools, tool_choice: 'auto' } : {}),
     messages: input.messages,
