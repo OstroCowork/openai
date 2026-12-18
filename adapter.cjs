@@ -192,9 +192,27 @@ async function suggestTiers(req, fetchFn) {
   return { tierMap: { providerId, ...pluginSet }, source: 'plugin' };
 }
 
+function applyPromptCache(input) {
+  const nextBody = { ...(input.body || {}) };
+  let cacheApplied = false;
+  if (nextBody.stream === true) {
+    nextBody.stream_options = { include_usage: true };
+    cacheApplied = true;
+  }
+  if (input.cacheKey) {
+    nextBody.prompt_cache_key = input.cacheKey;
+    cacheApplied = true;
+  }
+  if (input.toolChoice && Array.isArray(nextBody.tools) && nextBody.tools.length > 0) {
+    nextBody.tool_choice = input.toolChoice;
+  }
+  return { body: nextBody, headers: input.headers, cacheApplied };
+}
+
 module.exports = {
   id: 'openai',
   buildRequest,
+  applyPromptCache,
   parseStreamLine,
   parseResponse,
   buildModelsRequest,
